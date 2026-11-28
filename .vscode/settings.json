@@ -1,0 +1,10 @@
+
+{
+    "python.defaultInterpreterPath": "${workspaceFolder}/practica-7/.venv/Scripts/python.exe",
+    "python.analysis.extraPaths": [
+        "${workspaceFolder}/practica-7/.venv/Lib/site-packages"
+    ],
+    "pylint.interpreter": [
+        "${workspaceFolder}/practica-7/.venv/Scripts/python.exe"
+    ]
+}
