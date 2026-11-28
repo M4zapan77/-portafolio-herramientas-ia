@@ -12,8 +12,6 @@
 | --- |
 | Diego Isaac Rico Hernández |
 | César Iván Macías Anguiano |
-| Ernesto Tehuintle Ramírez |
-| Sebastián Guerrero Ambriz |
 
 ## 1. Caso de uso
 
