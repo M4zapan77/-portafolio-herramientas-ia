@@ -21,19 +21,14 @@ python app.py
 
 Usa `py -3.11` si instalaste esa versión. Abre la dirección local que imprime Gradio, carga una foto de un objeto y pulsa **Submit**. La primera clasificación descarga los dos modelos. El tiempo que muestra la app corresponde a la inferencia de MobileNetV2 en CPU. La traducción se calcula después.
 
-## Comprobación de las traducciones
+## Resultados de las pruebas
 
-El traductor recibe únicamente la etiqueta. Para revisar cómo maneja palabras ambiguas, se pueden probar estos tres términos desde la misma carpeta con el entorno virtual activo. Si la app sigue abierta en esa terminal, detenla con Ctrl+C.
+![La app clasifica al gato y muestra la etiqueta inglesa y su traducción al español](captura-gato.png)
 
-```bash
-python -c "from app import traducir; print([(e, traducir(e)) for e in ['tiger cat', 'walking stick', 'jaguar']])"
-```
+| Etiqueta en inglés | Traducción que mostró la app | ¿Qué salió mal? |
+|---|---|---|
+| breastplate, aegis, egis | pectoral, escudo, egis | «Pectoral» describe la pieza de armadura. El traductor dejó «egis» en inglés, aunque es otra forma de escribir «aegis». Para identificar la pieza en la imagen basta con «peto». |
+| tabby, tabby cat | Tabby, gato Tabby | El modelo tradujo «cat» como «gato», pero dejó «Tabby» como si fuera un nombre propio. La palabra describe el patrón del pelaje. Una etiqueta más clara sería «gato atigrado». |
+| lynx, catamount | Lince, catamontaña | La primera palabra está bien traducida. Para la segunda, el modelo produjo «catamontaña», una forma que no identifica claramente al animal en español. Para esta categoría usaría «lince». |
 
-| Etiqueta de prueba | Qué revisar en la salida |
-|---|---|
-| tiger cat | En una foto de un gato doméstico, «gato atigrado» describe el pelaje. Una traducción que identifique al animal como un tigre cambia su significado. |
-| walking stick | En la categoría de insectos, el término se refiere al insecto palo. «Bastón» sería una traducción válida en una conversación sobre caminatas, pero incorrecta para esa foto. |
-| jaguar | En una foto del felino, «jaguar» ya es una traducción correcta. Sirve de control: conservar la palabra inglesa no implica por sí solo un error. |
-
-**Evidencia pendiente.** Estos son casos de prueba. Falta registrar tres errores observados con su salida literal y adjuntar una captura de la app donde se vean las dos etiquetas.
-
+La app le pasa al traductor la etiqueta completa, incluidas las comas. Por eso un mismo resultado puede tener una palabra bien traducida y otra que pierda el sentido.
